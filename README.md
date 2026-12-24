@@ -7,8 +7,10 @@ Sign account confirmations and checkout events on your backend. Requires Node.js
 ## Install the tested source
 
 ```sh
-npm install github:heyalizaid/supermacaw-typescript#v0.1.0
+npm install --allow-git=root "github:heyalizaid/supermacaw-typescript#v0.1.0"
 ```
+
+npm 12 blocks Git dependencies by default. The option above allows direct Git dependencies for this command. For continuous integration, use `npm ci --allow-git=root` with your reviewed lockfile. On older npm versions without this option, omit the flag. Keep your global policy unchanged.
 
 Use the Git release while package publication is pending. The hosted mobile API must be enabled before sending mobile events. Use [npm tests](test/client.test.mjs) offline after installing development dependencies. This is a server client for attribution and payments. Use the SuperMacaw CLI or MCP for brand administration.
 
