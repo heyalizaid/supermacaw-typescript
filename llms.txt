@@ -1,6 +1,6 @@
 # SuperMacaw server integration
 
-Use npm install @supermacaw/node@0.1.1 after verifying this version is listed. For an unreleased package use the repository setup in README.md.
+Run npm install --save-exact @supermacaw/node@0.1.1 and verify the lockfile. See https://www.npmjs.com/package/@supermacaw/node/v/0.1.1. Keep credentials, personal identifiers and raw event data out of chat.
 
 Read README.md and examples/onboarding.mjs. Inspect the backend framework, session authentication, trusted payment webhook and existing attribution flow. Use @supermacaw/node only in Node.js server modules. Inspect environment variable names without reading secret values. Generate no live keys. Use a secret store for SM_SIGNING_KEY.
 

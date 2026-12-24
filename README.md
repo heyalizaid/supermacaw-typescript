@@ -10,18 +10,18 @@ Sign account confirmations and checkout events on your backend. Requires Node.js
 
 ## Install with npm
 
-For version 0.1.1 use the [npm package](https://www.npmjs.com/package/@supermacaw/node) when listed.
+Install [@supermacaw/node 0.1.1](https://www.npmjs.com/package/@supermacaw/node/v/0.1.1) in your server project. For help, email [support@supermacaw.com](mailto:support@supermacaw.com) with a sanitized error code and your SDK version.
 
 ```sh
-npm install @supermacaw/node@0.1.1
+npm install --save-exact @supermacaw/node@0.1.1
 ```
 
 ### Install from GitHub
 
-Use this alternative for the first tagged release or when the registry version is unavailable.
+For a project that requires a Git dependency, use the matching tag.
 
 ```sh
-npm install --allow-git=root "github:heyalizaid/supermacaw-typescript#v0.1.0"
+npm install --allow-git=root "github:heyalizaid/supermacaw-typescript#v0.1.1"
 ```
 
 npm 12 blocks Git dependencies by default. The option above allows direct Git dependencies for this command. For continuous integration, use `npm ci --allow-git=root` with your reviewed lockfile. On older npm versions without this option, omit the flag. Keep your global policy unchanged.
