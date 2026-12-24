@@ -1,5 +1,7 @@
 # SuperMacaw server integration
 
+Use npm install @supermacaw/node@0.1.1 after verifying this version is listed. For an unreleased package use the repository setup in README.md.
+
 Read README.md and examples/onboarding.mjs. Inspect the backend framework, session authentication, trusted payment webhook and existing attribution flow. Use @supermacaw/node only in Node.js server modules. Inspect environment variable names without reading secret values. Generate no live keys. Use a secret store for SM_SIGNING_KEY.
 
 Ask the backend to bind the mobile installation ID to the authenticated app account. Use the same opaque ID in billing. Confirm signup once upon account creation. Never claim a verified install without independent proof. Use verified webhook facts and stable event and per-charge IDs for custom billing. Keep native payment reporting single-sourced. Start in test mode. Test organic, referred, repeated and rejected events. Report remaining owner actions privately. Do not deploy or send live charges.

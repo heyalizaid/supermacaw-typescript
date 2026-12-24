@@ -1,10 +1,24 @@
 # SuperMacaw for Node.js · TypeScript beta
 
+## What is SuperMacaw?
+
+[SuperMacaw](https://supermacaw.com) is affiliate tracking software for web and mobile apps. Teams use it to link partner referrals to signups, paid orders and subscription renewals. This Node.js SDK sends signed evidence from your trusted backend. The SuperMacaw service validates that evidence and calculates commissions.
+
 Sign account confirmations and checkout events on your backend. Requires Node.js 22.12+ and ES modules. Includes TypeScript declarations and has no runtime package dependencies.
 
 [SuperMacaw](https://supermacaw.com) · [AI agents](https://supermacaw.com/agents) · [Documentation](https://supermacaw.com/docs) · [Help](https://supermacaw.com/help) · [Coding agent instructions](llms.txt)
 
-## Install the tested source
+## Install with npm
+
+For version 0.1.1 use the [npm package](https://www.npmjs.com/package/@supermacaw/node) when listed.
+
+```sh
+npm install @supermacaw/node@0.1.1
+```
+
+### Install from GitHub
+
+Use this alternative for the first tagged release or when the registry version is unavailable.
 
 ```sh
 npm install --allow-git=root "github:heyalizaid/supermacaw-typescript#v0.1.0"
@@ -12,7 +26,7 @@ npm install --allow-git=root "github:heyalizaid/supermacaw-typescript#v0.1.0"
 
 npm 12 blocks Git dependencies by default. The option above allows direct Git dependencies for this command. For continuous integration, use `npm ci --allow-git=root` with your reviewed lockfile. On older npm versions without this option, omit the flag. Keep your global policy unchanged.
 
-Use the Git release while package publication is pending. The hosted mobile API must be enabled before sending mobile events. Use [npm tests](test/client.test.mjs) offline after installing development dependencies. This is a server client for attribution and payments. Use the SuperMacaw CLI or MCP for brand administration.
+The hosted mobile API must be enabled before sending mobile events. Use [npm tests](test/client.test.mjs) offline after installing development dependencies. This is a server client for attribution and payments. Use the SuperMacaw CLI or MCP for brand administration.
 
 ## Confirm a mobile account
 

@@ -1,5 +1,10 @@
 name: Node SDK
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+    tags: ["v[0-9]*.[0-9]*.[0-9]*"]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -9,14 +14,37 @@ jobs:
       matrix:
         node: [22, 24]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f # v6.1.0
         with:
           node-version: ${{ matrix.node }}
       - run: npm ci --ignore-scripts
       - run: npm test
       - run: git diff --exit-code -- dist
-      - run: npm pack --dry-run --ignore-scripts
+      - run: node check-release.mjs
       - run: node examples/onboarding.mjs
+  publish:
+    if: github.event_name == 'push' && github.ref_type == 'tag' && github.repository == 'heyalizaid/supermacaw-typescript' && vars.NPM_TRUSTED_PUBLISHING == 'enabled'
+    needs: [test]
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    concurrency: npm-typescript
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f # v6.1.0
+        with:
+          node-version: 24
+      - name: Require a reviewed main commit
+        run: git merge-base --is-ancestor HEAD origin/main
+      - name: Pack the tested tracked files without running dependency scripts
+        run: node check-release.mjs
+      - name: Publish the validated archive with npm trusted publishing
+        run: npm publish ./supermacaw-node-*.tgz --ignore-scripts --access public --provenance --registry=https://registry.npmjs.org/
